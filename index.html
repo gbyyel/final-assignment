@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemanfaatan Teori Bahasa Formal & Automata</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #1A1F5A;
+      --violet: #5B36E8;
+      --cyan: #00D1D1;
+      --mint: #E7FBFF;
+      --white: #ffffff;
+      --text: #20234f;
+      --muted: #69709a;
+      --gradient: linear-gradient(120deg, #5B36E8, #00D1D1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f7f9ff;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26, 31, 90, 0.96);
+      backdrop-filter: blur(14px);
+      padding: 17px 0;
+      box-shadow: 0 5px 25px rgba(20, 25, 80, 0.12);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: white;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #d9dcf3;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 30px;
+      transition: .3s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--gradient);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .nav-links .number {
+      color: var(--cyan);
+      margin-right: 5px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0,209,209,.22), transparent 28%),
+        radial-gradient(circle at 10% 90%, rgba(91,54,232,.32), transparent 35%),
+        var(--navy);
+      color: white;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid rgba(0,209,209,.45);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 6vw, 65px);
+      line-height: 1.12;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: var(--gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #d5d9f2;
+      font-size: 16px;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: var(--gradient);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,209,209,.25);
+    }
+
+    .hero-decoration {
+      position: absolute;
+      right: 8%;
+      top: 22%;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(0,209,209,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(0,209,209,.12);
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(91,54,232,.6);
+      border-radius: 50%;
+    }
+
+    .hero-decoration::before {
+      inset: 30px;
+    }
+
+    .hero-decoration::after {
+      inset: 65px;
+      background: rgba(0,209,209,.08);
+    }
+
+    /* GENERAL SECTION */
+
+    section {
+      padding: 85px 0;
+      scroll-margin-top: 85px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading .tag {
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(27px, 4vw, 38px);
+      color: var(--navy);
+      margin: 9px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+      font-size: 14px;
+    }
+
+    /* INTRODUCTION */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .intro-text h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .intro-text p {
+      color: var(--muted);
+      margin-bottom: 13px;
+      font-size: 14px;
+    }
+
+    .definition-card {
+      background: var(--navy);
+      color: white;
+      padding: 35px;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(26,31,90,.13);
+    }
+
+    .definition-card .symbol {
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .definition-card p {
+      color: #d8dcf4;
+      font-size: 14px;
+    }
+
+    /* APPLICATION CARDS */
+
+    .applications {
+      background: var(--mint);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .app-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #e4e9fa;
+      transition: .3s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(26,31,90,.1);
+      border-color: var(--cyan);
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eeeaff, #d9ffff);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .app-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .app-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .app-card .example {
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid #edf0fa;
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* COMPILER */
+
+    .compiler-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .compiler-text p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      background: white;
+      padding: 15px;
+      border-radius: 13px;
+      border: 1px solid #e8eaf7;
+    }
+
+    .step-number {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gradient);
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .step small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* AI AND SECURITY */
+
+    .dark-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .dark-section .section-heading h2 {
+      color: white;
+    }
+
+    .dark-section .section-heading p {
+      color: #c4c9e7;
+    }
+
+    .dark-section .section-heading .tag {
+      color: var(--cyan);
+    }
+
+    .dark-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 28px;
+      border-radius: 18px;
+    }
+
+    .dark-card h3 {
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .dark-card p {
+      color: #d2d6ed;
+      font-size: 13px;
+    }
+
+    /* TEXT PROCESSING */
+
+    .code-box {
+      background: #171b4e;
+      color: #d9e5ff;
+      padding: 28px;
+      border-radius: 18px;
+      font-family: monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      box-shadow: 0 15px 35px rgba(26,31,90,.12);
+    }
+
+    .code-box .cyan {
+      color: #00e6e6;
+    }
+
+    .code-box .violet {
+      color: #a996ff;
+    }
+
+    .code-box .mint {
+      color: #9ef5d5;
+    }
+
+    /* EXAMPLES */
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .example-item {
+      background: white;
+      border: 1px solid #e9eaf7;
+      padding: 23px;
+      border-radius: 16px;
+    }
+
+    .example-item h3 {
+      color: var(--violet);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .example-item p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CONCLUSION */
+
+    .conclusion {
+      background: linear-gradient(120deg, #1A1F5A, #39258d, #087e9a);
+      color: white;
+      text-align: center;
+      padding: 70px 25px;
+      border-radius: 25px;
+    }
+
+    .conclusion h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .conclusion p {
+      color: #e0e5ff;
+      font-size: 14px;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #131744;
+      color: white;
+      padding: 50px 0 25px;
+      margin-top: 85px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 30px;
+    }
+
+    footer h3 {
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      margin-bottom: 13px;
+    }
+
+    footer p, footer li {
+      color: #c3c8e4;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    footer ul {
+      padding-left: 17px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 20px;
+      text-align: center;
+      color: #9299c4;
+      font-size: 11px;
+    }
+
+    /* ANIMATION */
+
+    .fade-up {
+      animation: fadeUp .8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .intro-grid,
+      .compiler-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-decoration {
+        right: -100px;
+        opacity: .4;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-grid,
+      .example-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+        padding: 7px 10px;
+      }
+
+      .app-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        Brigitte Margie G. A
+        <span>Pemanfaatan Teori Bahasa Formal & Automata</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#pengantar"><span class="number">01</span> Pengantar</a>
+        <a href="#compiler"><span class="number">02</span> Compiler</a>
+        <a href="#ai"><span class="number">03</span> AI</a>
+        <a href="#security"><span class="number">04</span> Security</a>
+        <a href="#text"><span class="number">05</span> Text</a>
+        <a href="#contoh"><span class="number">06</span> Contoh</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content fade-up">
+          <div class="eyebrow">FORMAL LANGUAGE & AUTOMATA THEORY</div>
+
+          <h1>
+            Dari Bahasa Formal
+            Menuju <span>Teknologi Digital</span>
+          </h1>
+
+          <p>
+            Mengenal bagaimana konsep bahasa formal, grammar, dan automata
+            dimanfaatkan dalam berbagai bidang teknologi, mulai dari compiler,
+            kecerdasan buatan, hingga keamanan sistem digital.
+          </p>
+
+          <a href="#pengantar" class="hero-button">
+            Jelajahi Materi →
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-decoration"></div>
+    </section>
+
+    <!-- PENGANTAR -->
+    <section id="pengantar">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">01 / Introduction</span>
+          <h2>Mengenal Teori Bahasa Formal & Automata</h2>
+          <p>
+            Dasar teori yang membantu komputer memahami dan memproses
+            struktur bahasa secara sistematis.
+          </p>
+        </div>
+
+        <div class="intro-grid">
+          <div class="intro-text">
+            <h3>Apa itu Teori Bahasa Formal dan Automata?</h3>
+            <p>
+              Teori Bahasa Formal dan Automata merupakan cabang ilmu
+              komputer yang mempelajari bahasa, aturan pembentukan kalimat,
+              serta model mesin abstrak yang dapat mengenali suatu bahasa.
+            </p>
+            <p>
+              Bahasa formal dibentuk menggunakan aturan tertentu yang
+              disebut grammar. Sementara itu, automata merupakan model
+              komputasi yang digunakan untuk membaca simbol dan menentukan
+              apakah suatu rangkaian simbol sesuai dengan aturan bahasa.
+            </p>
+            <p>
+              Konsep ini menjadi dasar dalam pengembangan berbagai teknologi,
+              khususnya yang berhubungan dengan pemrosesan bahasa dan
+              pengenalan pola.
+            </p>
+          </div>
+
+          <div class="definition-card">
+            <div class="symbol">G = (V, Σ, P, S)</div>
+            <h3>Formal Grammar</h3>
+            <p>
+              Grammar adalah kumpulan aturan untuk membentuk suatu bahasa.
+              Grammar terdiri atas variabel, simbol terminal, aturan produksi,
+              dan simbol awal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLIKASI -->
+    <section class="applications">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">Applications</span>
+          <h2>Di Mana Teori Ini Digunakan?</h2>
+          <p>
+            Konsep bahasa formal dan automata memiliki peran dalam
+            berbagai bidang teknologi komputer.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="app-card">
+            <div class="app-icon">💻</div>
+            <h3>Compiler Design</h3>
+            <p>
+              Digunakan untuk menganalisis kode program, mengenali token,
+              memeriksa struktur sintaksis, dan membantu menerjemahkan
+              bahasa pemrograman ke bentuk yang dapat dijalankan komputer.
+            </p>
+            <div class="example">Contoh: Compiler C dan Java</div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+              Konsep grammar dan pemrosesan bahasa dapat membantu sistem
+              mengenali pola kalimat, memahami struktur bahasa, dan
+              memproses perintah pengguna.
+            </p>
+            <div class="example">Contoh: Chatbot dan pemrosesan bahasa alami</div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-icon">🔐</div>
+            <h3>Cybersecurity</h3>
+            <p>
+              Automata dan regular expression dapat digunakan untuk
+              mencocokkan pola, memvalidasi masukan, serta membantu
+              mendeteksi pola tertentu dalam data.
+            </p>
+            <div class="example">Contoh: Validasi input dan pencocokan pola</div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-icon">🔎</div>
+            <h3>Text Processing</h3>
+            <p>
+              Digunakan untuk mencari, memeriksa, dan mengolah teks
+              berdasarkan pola tertentu. Salah satu penerapannya
+              adalah regular expression.
+            </p>
+            <div class="example">Contoh: Pencarian kata dan validasi email</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPILER -->
+    <section id="compiler">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">02 / Compiler Design</span>
+          <h2>Penerapan dalam Compiler</h2>
+          <p>
+            Compiler menggunakan konsep teori bahasa formal untuk
+            memeriksa dan menerjemahkan kode program.
+          </p>
+        </div>
+
+        <div class="compiler-layout">
+          <div class="compiler-text">
+            <h3>Bagaimana Compiler Bekerja?</h3>
+            <p>
+              Ketika programmer menulis kode, compiler akan memproses
+              kode tersebut melalui beberapa tahapan. Setiap tahapan
+              memiliki fungsi untuk memastikan kode dapat dipahami
+              sesuai aturan bahasa pemrograman.
+            </p>
+            <p>
+              Teori bahasa formal berperan terutama dalam analisis leksikal
+              dan sintaksis. Analisis leksikal menggunakan pola token,
+              sedangkan analisis sintaksis memeriksa susunan token
+              berdasarkan grammar.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">01</div>
+              <div>
+                <strong>Lexical Analysis</strong>
+                <small>Mengubah karakter menjadi token.</small>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">02</div>
+              <div>
+                <strong>Syntax Analysis</strong>
+                <small>Memeriksa struktur kode berdasarkan grammar.</small>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">03</div>
+              <div>
+                <strong>Semantic Analysis</strong>
+                <small>Memeriksa makna dan aturan penggunaan kode.</small>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">04</div>
+              <div>
+                <strong>Code Generation</strong>
+                <small>Menghasilkan kode target atau bentuk perantara.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="dark-section" id="ai">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">03 / Artificial Intelligence</span>
+          <h2>Hubungan dengan Kecerdasan Buatan</h2>
+          <p>
+            Struktur bahasa dan pengenalan pola menjadi bagian penting
+            dalam pengembangan sistem cerdas.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="dark-card">
+            <h3>Natural Language Processing</h3>
+            <p>
+              Natural Language Processing (NLP) merupakan bidang AI yang
+              memungkinkan komputer mengolah bahasa manusia. Konsep
+              grammar dapat digunakan untuk merepresentasikan struktur
+              kalimat dan mendukung proses analisis bahasa.
+            </p>
+          </article>
+
+          <article class="dark-card">
+            <h3>Pattern Recognition</h3>
+            <p>
+              Automata dapat mengenali rangkaian simbol berdasarkan
+              pola dan aturan tertentu. Prinsip pengenalan pola ini
+              menjadi salah satu konsep dasar dalam berbagai proses
+              komputasi.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">04 / Cybersecurity</span>
+          <h2>Penerapan dalam Keamanan Digital</h2>
+          <p>
+            Pengenalan pola dan pemeriksaan masukan dapat membantu
+            meningkatkan keamanan aplikasi.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="app-card">
+            <div class="app-icon">🛡️</div>
+            <h3>Input Validation</h3>
+            <p>
+              Regular expression dapat digunakan untuk memeriksa apakah
+              data yang dimasukkan pengguna sesuai dengan pola yang
+              diharapkan, misalnya format email atau kode tertentu.
+            </p>
+          </article>
+
+          <article class="app-card">
+            <div class="app-icon">🔍</div>
+            <h3>Pattern Detection</h3>
+            <p>
+              Pencocokan pola dapat membantu mengidentifikasi rangkaian
+              teks tertentu dalam log atau data. Namun, pemeriksaan pola
+              saja tidak cukup untuk menjamin keamanan sistem.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEXT PROCESSING -->
+    <section class="applications" id="text">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">05 / Text Processing</span>
+          <h2>Pengolahan Teks dengan Regular Expression</h2>
+          <p>
+            Regular expression merupakan salah satu penerapan konsep
+            bahasa formal untuk mencocokkan pola teks.
+          </p>
+        </div>
+
+        <div class="compiler-layout">
+          <div class="intro-text">
+            <h3>Contoh Pola Pencarian</h3>
+            <p>
+              Regular expression atau regex dapat digunakan untuk
+              menemukan teks yang memiliki susunan karakter tertentu.
+              Teknologi ini sering ditemukan pada fitur pencarian,
+              validasi formulir, dan pengolahan data.
+            </p>
+            <p>
+              Misalnya, pola <strong>\d</strong> digunakan untuk
+              mencocokkan satu digit angka, sedangkan pola
+              <strong>\d+</strong> digunakan untuk mencocokkan satu
+              atau lebih digit angka.
+            </p>
+          </div>
+
+          <div class="code-box">
+            <span class="mint">// Contoh regular expression</span><br><br>
+            <span class="violet">const</span> pola = <span class="cyan">/\d+/</span>;<br>
+            <span class="violet">const</span> teks = <span class="mint">"Unhas 2025"</span>;<br><br>
+            <span class="violet">const</span> hasil = teks.match(pola);<br><br>
+            <span class="violet">console.log</span>(hasil[0]);<br><br>
+            <span class="mint">// Output: 2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTOH NYATA -->
+    <section id="contoh">
+      <div class="container">
+        <div class="section-heading">
+          <span class="tag">06 / Real World Examples</span>
+          <h2>Contoh dalam Kehidupan Sehari-hari</h2>
+          <p>
+            Tanpa disadari, beberapa teknologi yang digunakan setiap hari
+            menerapkan konsep pemrosesan bahasa dan pengenalan pola.
+          </p>
+        </div>
+
+        <div class="example-grid">
+          <article class="example-item">
+            <h3>01. Fitur Pencarian</h3>
+            <p>
+              Mesin pencari mencocokkan kata dan pola tertentu untuk
+              membantu menemukan informasi yang relevan.
+            </p>
+          </article>
+
+          <article class="example-item">
+            <h3>02. Formulir Digital</h3>
+            <p>
+              Sistem memeriksa format email, nomor telepon, dan data
+              lainnya sebelum formulir dikirim.
+            </p>
+          </article>
+
+          <article class="example-item">
+            <h3>03. Bahasa Pemrograman</h3>
+            <p>
+              Compiler memeriksa apakah penulisan kode mengikuti aturan
+              sintaksis bahasa pemrograman.
+            </p>
+          </article>
+
+          <article class="example-item">
+            <h3>04. Chatbot</h3>
+            <p>
+              Sistem chatbot mengolah masukan pengguna untuk
+              menghasilkan respons yang sesuai.
+            </p>
+          </article>
+
+          <article class="example-item">
+            <h3>05. Pengolahan Data</h3>
+            <p>
+              Regex membantu mengambil bagian tertentu dari teks,
+              seperti angka, tanggal, atau kode.
+            </p>
+          </article>
+
+          <article class="example-item">
+            <h3>06. Analisis Log</h3>
+            <p>
+              Pencocokan pola dapat membantu mencari informasi
+              tertentu dari catatan aktivitas sistem.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KESIMPULAN -->
+    <section>
+      <div class="container">
+        <div class="conclusion">
+          <h2>Kesimpulan</h2>
+          <p>
+            Teori Bahasa Formal dan Automata merupakan salah satu dasar
+            penting dalam ilmu komputer. Konsep grammar, bahasa formal,
+            dan automata digunakan untuk memahami struktur bahasa,
+            mengenali pola, serta mendukung proses komputasi. Penerapannya
+            dapat ditemukan dalam compiler, kecerdasan buatan, keamanan
+            digital, dan pengolahan teks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Proyek Mata Kuliah</h3>
+          <p><strong>Mata Kuliah:</strong> Teori Bahasa Formal & Automata</p>
+          <p><strong>Topik:</strong> Pemanfaatan Pengetahuan Teori Bahasa Formal & Automata</p>
+        </div>
+
+        <div>
+          <h3>Identitas Mahasiswa</h3>
+          <p><strong>Nama:</strong> Brigitte Margie Gabriella Angelista</p>
+          <p><strong>NIM:</strong> D121251012</p>
+          <p><strong>Kelas:</strong> C</p>
+        </div>
+
+        <div>
+          <h3>Referensi</h3>
+          <ul>
+            <li>
+              Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2006).
+              <i>Introduction to Automata Theory, Languages, and Computation.</i>
+              Pearson.
+            </li>
+            <li>
+              Sipser, M. (2012).
+              <i>Introduction to the Theory of Computation.</i>
+              Cengage Learning.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>About This Website</h3>
+          <p>
+            Website ini dibuat sebagai media pembelajaran untuk
+            memperkenalkan penerapan Teori Bahasa Formal dan Automata
+            dalam perkembangan teknologi informasi.
+          </p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 | Teori Bahasa Formal & Automata | Designed for Learning
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
