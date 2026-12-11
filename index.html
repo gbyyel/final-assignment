@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website pembelajaran Teori Bahasa Formal dan Automata, membahas Context Free Grammar, Context Free Language, dan penerapannya.">
+    <title>Formal Language & Automata | Gaby</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1A1F5A;
+            --violet: #5B36E8;
+            --cyan: #00D1D1;
+            --mint: #E7FBFF;
+            --white: #FFFFFF;
+            --text: #25294F;
+            --muted: #737895;
+            --light: #F6F8FF;
+            --border: #E6E9F8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: #FAFBFF;
+            line-height: 1.75;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(26, 31, 90, 0.96);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 5px 25px rgba(26, 31, 90, 0.12);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            color: #AFC8FF;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #E8E9FF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a span {
+            color: var(--cyan);
+            margin-right: 5px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(120deg, var(--violet), #376DEB);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 0 100px;
+            color: white;
+            background: linear-gradient(125deg, #1A1F5A, #3825A3 55%, #5B36E8);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 360px;
+            height: 360px;
+            background: rgba(0, 209, 209, 0.15);
+            top: -150px;
+            right: -80px;
+        }
+
+        .hero::after {
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.07);
+            bottom: -130px;
+            left: -70px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--cyan);
+            border: 1px solid rgba(0,209,209,0.4);
+            background: rgba(0,209,209,0.1);
+            padding: 7px 17px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 6vw, 65px);
+            line-height: 1.12;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero p {
+            color: #E2E7FF;
+            max-width: 650px;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: var(--cyan);
+            color: var(--navy);
+            padding: 13px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-note {
+            margin-top: 45px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: #C8D1FF;
+            font-size: 12px;
+        }
+
+        /* GENERAL SECTION */
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 90px;
+        }
+
+        .section-label {
+            color: var(--violet);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(27px, 4vw, 39px);
+            color: var(--navy);
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .section-intro {
+            max-width: 760px;
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 30px rgba(36, 42, 100, 0.035);
+        }
+
+        .content-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .content-card p {
+            color: #626984;
+            margin-bottom: 12px;
+        }
+
+        .content-card ul {
+            padding-left: 22px;
+            color: #626984;
+        }
+
+        .content-card li {
+            margin: 7px 0;
+        }
+
+        .highlight {
+            color: var(--violet);
+            font-weight: 700;
+        }
+
+        .formula {
+            background: #F1F0FF;
+            color: var(--navy);
+            border: 1px dashed #B6A9FF;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .note {
+            background: var(--mint);
+            border-left: 4px solid var(--cyan);
+            border-radius: 12px;
+            padding: 17px 20px;
+            color: #345B72;
+            margin-top: 18px;
+        }
+
+        /* GRID */
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .mini-card h4 {
+            color: var(--violet);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .mini-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 540px;
+            background: white;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid var(--border);
+            color: #626984;
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* EXAMPLE */
+
+        .derivation {
+            background: #191E52;
+            color: #D9E5FF;
+            border-radius: 17px;
+            padding: 24px;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .derivation .step {
+            color: var(--cyan);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            margin: 7px 0;
+        }
+
+        .derivation small {
+            color: #AAB6E9;
+        }
+
+        /* APPLICATION */
+
+        .application-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .application-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(91,54,232,0.1);
+            border-color: #C8BEFF;
+        }
+
+        .app-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            color: var(--violet);
+            background: #F0EDFF;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .application-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .application-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CONCLUSION */
+
+        .conclusion {
+            background: linear-gradient(120deg, #1A1F5A, #4930B9);
+            border-radius: 25px;
+            padding: 40px;
+            color: white;
+        }
+
+        .conclusion h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .conclusion p {
+            color: #DCE3FF;
+        }
+
+        /* REFERENCES */
+
+        .references {
+            background: var(--light);
+        }
+
+        .reference-list {
+            list-style: none;
+            counter-reset: reference;
+        }
+
+        .reference-list li {
+            counter-increment: reference;
+            position: relative;
+            padding: 17px 18px 17px 55px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 13px;
+            color: #626984;
+            font-size: 14px;
+        }
+
+        .reference-list li::before {
+            content: counter(reference, decimal-leading-zero);
+            position: absolute;
+            left: 17px;
+            top: 17px;
+            color: var(--violet);
+            font-weight: 800;
+        }
+
+        .reference-list a {
+            color: var(--violet);
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #151943;
+            color: white;
+            padding: 35px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #AAB2DC;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        footer .footer-name {
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        .back-top {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 50;
+            background: var(--violet);
+            color: white;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(91,54,232,0.3);
+            transition: 0.3s;
+        }
+
+        .back-top:hover {
+            background: var(--cyan);
+            color: var(--navy);
+            transform: translateY(-4px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+                padding: 8px 11px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                text-align: center;
+            }
+
+            .nav-links {
+                gap: 6px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .conclusion {
+                padding: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="brand">
+                BRIGITTE MARGIE G. A
+                <span>FORMAL LANGUAGE & AUTOMATA</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#cfg"><span>01</span> Context Free Grammar</a>
+                <a href="#cfl"><span>02</span> Context Free Language</a>
+                <a href="#aplikasi"><span>03</span> Pemanfaatan Teori</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="home">
+        <div class="hero">
+            <div class="container hero-content">
+                <div class="eyebrow">✦ COURSE PROJECT · 2026</div>
+
+                <h1>
+                    Understanding<br>
+                    <span>Formal Languages</span>
+                </h1>
+
+                <p>
+                    Website pembelajaran yang membahas Context Free Grammar,
+                    Context Free Language, serta pemanfaatan Teori Bahasa
+                    Formal dan Automata dalam bidang ilmu komputer.
+                </p>
+
+                <a href="#cfg" class="hero-button">
+                    Mulai Pelajari Materi →
+                </a>
+
+                <div class="hero-note">
+                    TEORI BAHASA FORMAL & AUTOMATA · INFORMATIKA
+                </div>
+            </div>
+        </div>
+
+        <!-- IDENTITY -->
+        <section>
+            <div class="container">
+                <div class="section-label">Tentang Website</div>
+                <h2 class="section-title">Mengenal Materi Pembelajaran</h2>
+
+                <p class="section-intro">
+                    Website ini disusun sebagai media pembelajaran untuk
+                    memahami konsep dasar Context Free Grammar dan Context
+                    Free Language, serta hubungannya dengan penerapan teori
+                    bahasa formal dalam teknologi komputer.
+                </p>
+
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <h4>✦ Proyek Mata Kuliah</h4>
+                        <p><strong>Mata Kuliah:</strong> Teori Bahasa Formal & Automata</p>
+                        <p><strong>Topik:</strong> Context Free Grammar</p>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>♡ Identitas Mahasiswa</h4>
+                        <p><strong>Nama:</strong> Brigitte Margie Gabriella Angelista</p>
+                        <p><strong>NIM:</strong> D121251012</p>
+                        <p><strong>Kelas:</strong> C</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIAL 1: CFG -->
+        <section id="cfg" style="background:#F5F6FF;">
+            <div class="container">
+                <div class="section-label">Materi 01</div>
+                <h2 class="section-title">Context Free Grammar (CFG)</h2>
+
+                <p class="section-intro">
+                    Context Free Grammar merupakan salah satu bentuk tata
+                    bahasa formal yang digunakan untuk menjelaskan bagaimana
+                    suatu kumpulan simbol dapat membentuk rangkaian atau
+                    struktur tertentu.
+                </p>
+
+                <div class="content-card">
+                    <h3>1. Pengertian Context Free Grammar</h3>
+                    <p>
+                        Context Free Grammar atau CFG adalah sistem aturan
+                        produksi yang digunakan untuk menghasilkan suatu
+                        bahasa formal. CFG dapat membentuk struktur yang
+                        bersifat rekursif atau bertingkat, seperti ekspresi
+                        matematika, tanda kurung berpasangan, dan sintaks
+                        bahasa pemrograman.
+                    </p>
+                    <p>
+                        Disebut context-free karena aturan produksinya dapat
+                        diterapkan pada satu simbol nonterminal tanpa
+                        bergantung pada simbol lain yang berada di sekitarnya.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>2. Komponen Context Free Grammar</h3>
+                    <p>
+                        CFG secara formal dinyatakan dalam bentuk empat
+                        komponen berikut.
+                    </p>
+
+                    <div class="formula">
+                        G = (V, Σ, P, S)
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Komponen</th>
+                                    <th>Pengertian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>V</strong></td>
+                                    <td>Himpunan simbol nonterminal yang dapat digantikan melalui aturan produksi.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Σ</strong></td>
+                                    <td>Himpunan simbol terminal yang menjadi bagian akhir dari hasil pembentukan.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>P</strong></td>
+                                    <td>Himpunan aturan produksi yang mengatur proses pembentukan string.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>S</strong></td>
+                                    <td>Simbol awal atau start symbol yang digunakan untuk memulai proses derivasi.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>3. Aturan Produksi CFG</h3>
+                    <p>
+                        Aturan produksi dalam CFG memiliki bentuk umum
+                        A → α. Simbol A merupakan satu nonterminal, sedangkan
+                        α dapat berupa rangkaian simbol terminal dan
+                        nonterminal, termasuk string kosong (ε).
+                    </p>
+
+                    <div class="formula">
+                        A → α
+                    </div>
+
+                    <p>
+                        Contohnya, aturan produksi S → aSb | ε berarti
+                        simbol S dapat diganti dengan aSb atau string kosong.
+                        Pengulangan aturan tersebut akan menghasilkan
+                        pasangan huruf a dan b dengan jumlah yang sama.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>4. Contoh Pembentukan String</h3>
+                    <p>
+                        Perhatikan CFG berikut yang menghasilkan pola
+                        huruf a diikuti huruf b dengan jumlah yang sama.
+                    </p>
+
+                    <div class="formula">
+                        S → aSb | ε
+                    </div>
+
+                    <p>Proses derivasi untuk menghasilkan string <strong>aabb</strong>:</p>
+
+                    <div class="derivation">
+                        <small>Langkah pembentukan string</small>
+                        <div class="step">S</div>
+                        <div class="step">⇒ aSb</div>
+                        <div class="step">⇒ aaSbb</div>
+                        <div class="step">⇒ aabb</div>
+                        <br>
+                        <small>
+                            Pada langkah terakhir, S diganti dengan ε.
+                            Hasil akhirnya adalah aabb.
+                        </small>
+                    </div>
+
+                    <div class="note">
+                        <strong>Kesimpulan contoh:</strong>
+                        CFG tersebut dapat menghasilkan ε, ab, aabb,
+                        aaabbb, dan seterusnya. Jumlah simbol a dan b
+                        selalu sama serta seluruh simbol a berada
+                        sebelum simbol b.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>5. Contoh CFG untuk Tanda Kurung Seimbang</h3>
+                    <p>
+                        CFG juga dapat digunakan untuk membentuk struktur
+                        tanda kurung yang seimbang. Salah satu aturan
+                        produksinya adalah:
+                    </p>
+
+                    <div class="formula">
+                        S → (S)S | ε
+                    </div>
+
+                    <p>Beberapa string yang dapat dihasilkan:</p>
+                    <div class="grid-2">
+                        <div class="mini-card">
+                            <h4>✓ Termasuk bahasa</h4>
+                            <p><strong>()</strong></p>
+                            <p><strong>(())</strong></p>
+                            <p><strong>()()</strong></p>
+                            <p><strong>(()())</strong></p>
+                        </div>
+                        <div class="mini-card">
+                            <h4>✕ Tidak termasuk bahasa</h4>
+                            <p><strong>(</strong></p>
+                            <p><strong>)</strong></p>
+                            <p><strong>(()</strong></p>
+                            <p><strong>())(</strong></p>
+                        </div>
+                    </div>
+                    <div class="note">
+                        Contoh ini menunjukkan bahwa CFG dapat menjelaskan
+                        hubungan simbol yang saling berpasangan dan memiliki
+                        struktur bertingkat.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>6. Posisi CFG dalam Hierarki Chomsky</h3>
+                    <p>
+                        Dalam Hierarki Chomsky, CFG termasuk ke dalam
+                        tata bahasa tipe 2 atau Context Free Grammar.
+                        Setiap jenis tata bahasa memiliki batasan aturan
+                        produksi yang berbeda.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipe</th>
+                                    <th>Nama Grammar</th>
+                                    <th>Karakteristik</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Type 0</td>
+                                    <td>Unrestricted Grammar</td>
+                                    <td>Tidak memiliki batasan khusus pada aturan produksinya.</td>
+                                </tr>
+                                <tr>
+                                    <td>Type 1</td>
+                                    <td>Context Sensitive Grammar</td>
+                                    <td>Aturan produksi bergantung pada konteks tertentu dan umumnya tidak mengurangi panjang string.</td>
+                                </tr>
+                                <tr>
+                                    <td>Type 2</td>
+                                    <td>Context Free Grammar</td>
+                                    <td>Sisi kiri aturan produksi harus terdiri dari satu simbol nonterminal.</td>
+                                </tr>
+                                <tr>
+                                    <td>Type 3</td>
+                                    <td>Regular Grammar</td>
+                                    <td>Aturan produksi memiliki bentuk yang lebih terbatas, seperti A → aB atau A → a.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIAL 2: CFL -->
+        <section id="cfl">
+            <div class="container">
+                <div class="section-label">Materi 02</div>
+                <h2 class="section-title">Context Free Language (CFL)</h2>
+
+                <p class="section-intro">
+                    Setelah memahami CFG sebagai sistem pembentukan bahasa,
+                    selanjutnya kita dapat memahami bahasa yang dihasilkan
+                    oleh aturan tersebut, yaitu Context Free Language.
+                </p>
+
+                <div class="content-card">
+                    <h3>1. Pengertian Context Free Language</h3>
+                    <p>
+                        Context Free Language atau CFL adalah bahasa formal
+                        yang dapat dihasilkan oleh suatu Context Free Grammar.
+                        Dengan kata lain, apabila terdapat sebuah CFG yang
+                        mampu membentuk kumpulan string tertentu, kumpulan
+                        string tersebut disebut sebagai CFL.
+                    </p>
+                    <p>
+                        CFL dapat menggambarkan pola yang memiliki struktur
+                        rekursif, termasuk pasangan simbol dan susunan
+                        bertingkat yang sulit dijelaskan menggunakan
+                        regular language.
+                    </p>
+
+                    <div class="formula">
+                        L(G) = { w ∈ Σ* | S ⇒* w }
+                    </div>
+
+                    <p>
+                        Notasi tersebut menjelaskan bahwa bahasa yang
+                        dihasilkan oleh grammar G merupakan kumpulan string
+                        terminal yang dapat diturunkan dari simbol awal S.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>2. Hubungan CFG dan CFL</h3>
+                    <p>
+                        CFG dan CFL memiliki hubungan yang sangat erat.
+                        CFG berfungsi sebagai aturan atau sistem pembentuk,
+                        sedangkan CFL merupakan kumpulan string yang
+                        dihasilkan dari aturan tersebut.
+                    </p>
+
+                    <div class="grid-2">
+                        <div class="mini-card">
+                            <h4>Context Free Grammar</h4>
+                            <p>
+                                Berisi simbol, aturan produksi, dan simbol
+                                awal untuk membentuk suatu bahasa.
+                            </p>
+                        </div>
+                        <div class="mini-card">
+                            <h4>Context Free Language</h4>
+                            <p>
+                                Berisi seluruh string yang dapat dihasilkan
+                                melalui aturan CFG.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        Sederhananya, CFG adalah aturan pembentuk bahasa,
+                        sedangkan CFL adalah hasil bahasa yang dibentuk
+                        menggunakan aturan tersebut.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>3. Contoh Context Free Language</h3>
+                    <p>
+                        Misalkan terdapat grammar dengan aturan produksi:
+                    </p>
+
+                    <div class="formula">
+                        S → aSb | ε
+                    </div>
+
+                    <p>
+                        Grammar tersebut menghasilkan bahasa dengan pola
+                        jumlah simbol a dan b yang sama.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>String</th>
+                                    <th>Jumlah a</th>
+                                    <th>Jumlah b</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ε</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>Termasuk</td>
+                                </tr>
+                                <tr>
+                                    <td>ab</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>Termasuk</td>
+                                </tr>
+                                <tr>
+                                    <td>aabb</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>Termasuk</td>
+                                </tr>
+                                <tr>
+                                    <td>aaabbb</td>
+                                    <td>3</td>
+                                    <td>3</td>
+                                    <td>Termasuk</td>
+                                </tr>
+                                <tr>
+                                    <td>aab</td>
+                                    <td>2</td>
+                                    <td>1</td>
+                                    <td>Tidak termasuk</td>
+                                </tr>
+                                <tr>
+                                    <td>abab</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>Tidak termasuk</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        Walaupun jumlah simbol a dan b pada string abab
+                        sama, string tersebut tidak termasuk dalam bahasa
+                        ini karena susunan seluruh simbol a harus berada
+                        sebelum simbol b.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>4. Hubungan CFL dengan Pushdown Automata</h3>
+                    <p>
+                        Context Free Language juga memiliki hubungan
+                        dengan Pushdown Automata (PDA). PDA merupakan
+                        model komputasi yang menggunakan memori tambahan
+                        berupa stack atau tumpukan.
+                    </p>
+                    <p>
+                        Stack memungkinkan PDA menyimpan informasi
+                        sementara dan menggunakannya kembali ketika
+                        memproses input. Kemampuan tersebut membuat PDA
+                        dapat mengenali pola bertingkat, seperti tanda
+                        kurung yang seimbang.
+                    </p>
+
+                    <div class="formula">
+                        CFL ⇔ Nondeterministic Pushdown Automata
+                    </div>
+
+                    <p>
+                        Secara teori, suatu bahasa merupakan Context Free
+                        Language jika dan hanya jika bahasa tersebut dapat
+                        dikenali oleh sebuah Nondeterministic Pushdown
+                        Automaton (NPDA).
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>5. Perbedaan Regular Language dan Context Free Language</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aspek</th>
+                                    <th>Regular Language</th>
+                                    <th>Context Free Language</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Model pengenal</td>
+                                    <td>Finite Automata</td>
+                                    <td>Pushdown Automata</td>
+                                </tr>
+                                <tr>
+                                    <td>Memori</td>
+                                    <td>State terbatas</td>
+                                    <td>Menggunakan stack</td>
+                                </tr>
+                                <tr>
+                                    <td>Grammar</td>
+                                    <td>Regular Grammar</td>
+                                    <td>Context Free Grammar</td>
+                                </tr>
+                                <tr>
+                                    <td>Struktur</td>
+                                    <td>Pola sederhana</td>
+                                    <td>Dapat membentuk pola rekursif dan bertingkat</td>
+                                </tr>
+                                <tr>
+                                    <td>Contoh</td>
+                                    <td>String yang berakhiran 01</td>
+                                    <td>String dengan jumlah a dan b yang sama dalam urutan a sebelum b</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="note">
+                        Setiap Regular Language merupakan Context Free
+                        Language. Namun, tidak semua Context Free Language
+                        merupakan Regular Language.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIAL 3: APPLICATION -->
+        <section id="aplikasi" style="background:#F5F6FF;">
+            <div class="container">
+                <div class="section-label">Materi 03</div>
+                <h2 class="section-title">
+                    Pemanfaatan Teori Bahasa Formal & Automata
+                </h2>
+
+                <p class="section-intro">
+                    Teori Bahasa Formal dan Automata memiliki peran dalam
+                    pengembangan teknologi komputer. Konsep grammar,
+                    language, dan automata membantu sistem mengenali,
+                    memproses, serta memeriksa struktur suatu input.
+                </p>
+
+                <div class="grid-2">
+                    <div class="application-card">
+                        <div class="app-number">01</div>
+                        <h3>Compiler Design</h3>
+                        <p>
+                            Dalam pembuatan compiler, CFG digunakan untuk
+                            mendefinisikan struktur sintaks bahasa
+                            pemrograman. Parser kemudian memeriksa apakah
+                            kode yang ditulis sudah sesuai dengan aturan
+                            grammar.
+                        </p>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="app-number">02</div>
+                        <h3>Artificial Intelligence & NLP</h3>
+                        <p>
+                            Dalam Natural Language Processing (NLP),
+                            konsep grammar dapat membantu proses analisis
+                            struktur kalimat. Sistem dapat memanfaatkan
+                            aturan bahasa untuk memahami hubungan antara
+                            kata dan susunan kalimat.
+                        </p>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="app-number">03</div>
+                        <h3>Cybersecurity</h3>
+                        <p>
+                            Konsep bahasa formal dan automata dapat
+                            dimanfaatkan dalam pemeriksaan pola input,
+                            validasi format, serta analisis struktur
+                            protokol komunikasi. Pendekatan ini dapat
+                            membantu mengidentifikasi input yang tidak
+                            sesuai dengan format yang diharapkan.
+                        </p>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="app-number">04</div>
+                        <h3>Text Processing</h3>
+                        <p>
+                            Grammar dan automata digunakan dalam
+                            pengolahan teks, seperti pemeriksaan format,
+                            analisis pola karakter, serta pemrosesan
+                            dokumen terstruktur seperti XML dan JSON.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-card" style="margin-top:25px;">
+                    <h3>Contoh Penerapan dalam Kehidupan Sehari-hari</h3>
+                    <p>
+                        Salah satu contoh sederhana dapat ditemukan pada
+                        proses penulisan kode program. Ketika seorang
+                        programmer menulis ekspresi matematika seperti:
+                    </p>
+
+                    <div class="formula">
+                        (10 + 5) × 2
+                    </div>
+
+                    <p>
+                        Sistem perlu mengenali susunan tanda kurung,
+                        operator, dan angka agar ekspresi dapat diproses
+                        dengan benar. Grammar membantu menjelaskan
+                        struktur yang diperbolehkan, sedangkan parser
+                        memeriksa apakah susunan tersebut sesuai dengan
+                        aturan sintaks.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Peran Teori Bahasa Formal dalam Pengembangan Teknologi</h3>
+                    <p>
+                        Secara umum, teori bahasa formal membantu
+                        pengembang memahami bagaimana suatu sistem
+                        menerima dan memproses rangkaian simbol.
+                        Pemahaman ini penting dalam membangun perangkat
+                        lunak yang memiliki aturan input dan struktur
+                        bahasa yang jelas.
+                    </p>
+                    <ul>
+                        <li>Membantu mendefinisikan aturan sintaks bahasa pemrograman.</li>
+                        <li>Mendukung proses parsing dan analisis struktur input.</li>
+                        <li>Membantu mengenali pola serta memvalidasi format data.</li>
+                        <li>Menjadi dasar teoritis bagi pengembangan berbagai sistem komputasi.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section>
+            <div class="container">
+                <div class="conclusion">
+                    <div class="section-label" style="color:#00D1D1;">
+                        Penutup
+                    </div>
+                    <h3>Kesimpulan</h3>
+                    <p>
+                        Context Free Grammar merupakan aturan formal
+                        yang digunakan untuk membentuk suatu bahasa,
+                        sedangkan Context Free Language adalah kumpulan
+                        string yang dapat dihasilkan oleh grammar tersebut.
+                        Keduanya memiliki hubungan erat dengan Pushdown
+                        Automata karena model komputasi ini mampu mengenali
+                        bahasa yang memiliki struktur rekursif.
+                    </p>
+                    <br>
+                    <p>
+                        Melalui pemahaman Teori Bahasa Formal dan Automata,
+                        kita dapat melihat bagaimana konsep matematika
+                        dan komputasi diterapkan dalam teknologi, mulai
+                        dari pembuatan compiler hingga pengolahan bahasa
+                        dan validasi data.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section class="references">
+            <div class="container">
+                <div class="section-label">Daftar Pustaka</div>
+                <h2 class="section-title">Referensi Materi</h2>
+
+                <p class="section-intro">
+                    Referensi berikut digunakan sebagai landasan teori
+                    dalam penyusunan materi Context Free Grammar,
+                    Context Free Language, Pushdown Automata, serta
+                    penerapannya dalam ilmu komputer.
+                </p>
+
+                <ol class="reference-list">
+                    <li>
+                        Hopcroft, J. E., Motwani, R., & Ullman, J. D.
+                        (2006). <em>Introduction to Automata Theory,
+                        Languages, and Computation</em> (3rd ed.).
+                        Pearson. Bab 5 membahas Context-Free Languages
+                        dan Context-Free Grammars.
+                        <br>
+                        <a href="https://www.cs.columbia.edu/~toni/Courses/CSTheory2023/Handouts/Hopcroft-Motwani-Ullman-2001.pdf"
+                           target="_blank" rel="noopener noreferrer">
+                            Baca materi terkait ↗
+                        </a>
+                    </li>
+
+                    <li>
+                        Sipser, M. (2012).
+                        <em>Introduction to the Theory of Computation</em>
+                        (3rd ed.). Cengage Learning. Bab 2 membahas
+                        Context-Free Languages, grammar, derivasi,
+                        dan Pushdown Automata.
+                        <br>
+                        <a href="https://www.cs.columbia.edu/~toni/Courses/CS4236/LectureNotes/Sipser-book.pdf"
+                           target="_blank" rel="noopener noreferrer">
+                            Baca materi terkait ↗
+                        </a>
+                    </li>
+
+                    <li>
+                        Linz, P., & Rodger, S. H. (2022).
+                        <em>An Introduction to Formal Languages and Automata</em>
+                        (7th ed.). Jones & Bartlett Learning.
+                        Buku ini membahas grammar, bahasa formal,
+                        automata, dan penerapannya dalam pemrosesan
+                        bahasa pemrograman.
+                        <br>
+                        <a href="https://www.oreilly.com/library/view/an-introduction-to/9781284231618/"
+                           target="_blank" rel="noopener noreferrer">
+                            Lihat informasi buku ↗
+                        </a>
+                    </li>
+                </ol>
+
+                <div class="note">
+                    Catatan: Referensi utama untuk definisi CFG dan CFL
+                    adalah buku Hopcroft, Motwani, dan Ullman serta
+                    buku Michael Sipser. Pembahasan penerapan juga
+                    mengacu pada materi mengenai grammar dan bahasa
+                    pemrograman dalam buku Linz dan Rodger.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p class="footer-name">BRIGITTE MARGIE GABRIELLA ANGELISTA</p>
+            <p>D121251012 · Kelas C</p>
+            <p>Teori Bahasa Formal & Automata</p>
+            <p style="margin-top:15px;">
+                © 2026 · Academic Project
+            </p>
+            <p>Designed with ♡ and curiosity.</p>
+        </div>
+    </footer>
+
+    <a href="#home" class="back-top" aria-label="Kembali ke atas">↑</a>
+
+</body>
+</html>
